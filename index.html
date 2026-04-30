@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home AI Designer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/preferences.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Auth Modals -->
+    <div class="auth-modal" id="login-modal">
+        <div class="auth-content">
+            <span class="close-auth">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn primary">Login</button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="auth-modal" id="signup-modal">
+        <div class="auth-content">
+            <span class="close-auth">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" required>
+                </div>
+                <button type="submit" class="btn primary">Sign Up</button>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Preferences Modal -->
+    <div class="preferences-modal" id="preferences-modal">
+        <div class="preferences-content">
+            <span class="close-preferences">&times;</span>
+            <h2>Your Home Preferences</h2>
+            <form id="preferences-form">
+                <div class="preference-section">
+                    <h3>Home Type</h3>
+                    <div class="preference-options">
+                        <label class="preference-option">
+                            <input type="radio" name="home-type" value="apartment" checked>
+                            <div class="option-card">
+                                <i class="fas fa-building"></i>
+                                <span>Apartment</span>
+                            </div>
+                        </label>
+                        <label class="preference-option">
+                            <input type="radio" name="home-type" value="house">
+                            <div class="option-card">
+                                <i class="fas fa-home"></i>
+                                <span>House</span>
+                            </div>
+                        </label>
+                        <label class="preference-option">
+                            <input type="radio" name="home-type" value="villa">
+                            <div class="option-card">
+                                <i class="fas fa-igloo"></i>
+                                <span>Villa</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="preference-section">
+                    <h3>Number of Bedrooms</h3>
+                    <div class="range-selector">
+                        <input type="range" id="bedrooms-range" min="1" max="6" value="2">
+                        <div class="range-value" id="bedrooms-value">2</div>
+                    </div>
+                </div>
+
+                <div class="preference-section">
+                    <h3>Preferred Style</h3>
+                    <select id="style-preference" class="styled-select">
+                        <option value="modern">Modern</option>
+                        <option value="traditional">Traditional</option>
+                        <option value="minimalist">Minimalist</option>
+                        <option value="industrial">Industrial</option>
+                        <option value="scandinavian">Scandinavian</option>
+                    </select>
+                </div>
+
+                <div class="preference-section">
+                    <h3>Special Requirements</h3>
+                    <div class="checkbox-options">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="requirements" value="accessible">
+                            <span>Accessibility Needs</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="requirements" value="smart-home">
+                            <span>Smart Home Integration</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="requirements" value="open-plan">
+                            <span>Open Plan Living</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn primary">Save Preferences</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container" id="app-container">
+        <header class="app-header">
+            <div class="logo">SmartHomeAI</div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#design">Design</a></li>
+                    <li><a href="#templates">Templates</a></li>
+                    <li><a href="#preferences">Preferences</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn outline" id="login-btn">Login</button>
+                <button class="btn primary" id="signup-btn">Sign Up</button>
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <span id="username-display"></span>
+                    <button class="btn small" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <section class="hero" id="home">
+                <div class="hero-content">
+                    <h1>Design Your Dream Smart Home</h1>
+                    <p>Get personalized home layouts based on your preferences</p>
+                    <button class="btn primary" id="get-started-btn">Get Started</button>
+                </div>
+                <div class="hero-image">
+                    <img src="images/smart-home-hero.png" alt="Smart Home Design">
+                </div>
+            </section>
+
+            <!-- Rest of your application content -->
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/preferences.js"></script>.shape-palette {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 15px;
+        background: #f5f5f5;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+      
+      .shape-option {
+        padding: 10px 15px;
+        background: white;
+        border-radius: 4px;
+        cursor: grab;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      
+      .shape-option:active {
+        cursor: grabbing;
+      }
+      
+      .canvas-container {
+        display: flex;
+        gap: 20px;
+        height: 600px;
+      }
+      
+      #2d-view, #3d-view {
+        flex: 1;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        position: relative;
+      }
+      
+      #3d-view {
+        background: #f9f9f9;
+      }
+    <script src="js/main.js"></script>
+</body>
+</html>
